@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
 
 import type { Announcement } from '../../types/announcement';
 import AnnouncementCard from './announcement-card';
@@ -33,6 +34,10 @@ export default function AnnouncementPanel() {
     );
   };
 
+  const handleOpenAnnouncement = (id: string) => {
+    router.push({ pathname: '/announcements/[id]', params: { id } });
+  };
+
   const unreadCount = announcements.filter(item => !item.read).length;
 
   const renderAnnouncement = ({ item }: { item: Announcement }) => (
@@ -42,6 +47,7 @@ export default function AnnouncementPanel() {
       category={item.category}
       read={item.read}
       onMarkRead={() => handleMarkRead(item.id)}
+      onPress={() => handleOpenAnnouncement(item.id)}
     />
   );
 

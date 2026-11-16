@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import ActionButton from './action-button';
 
@@ -7,6 +7,7 @@ type AnnouncementCardProps = {
   category: string;
   read: boolean;
   onMarkRead: () => void;
+  onPress?: () => void;
 };
 
 export default function AnnouncementCard({
@@ -14,9 +15,10 @@ export default function AnnouncementCard({
   category,
   read,
   onMarkRead,
+  onPress,
 }: AnnouncementCardProps) {
   return (
-    <View style={styles.card}>
+    <Pressable onPress={onPress} style={styles.card}>
       <View style={styles.headerRow}>
         <Text style={styles.title}>{title}</Text>
         <View style={[styles.badge, read ? styles.badgeRead : styles.badgeUnread]}>
@@ -34,7 +36,7 @@ export default function AnnouncementCard({
         label={read ? 'Mark as unread' : 'Mark as read'}
         onPress={onMarkRead}
       />
-    </View>
+    </Pressable>
   );
 }
 
