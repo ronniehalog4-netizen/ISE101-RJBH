@@ -4,10 +4,12 @@ import { Link, router } from 'expo-router';
 
 import { announcements as initialAnnouncements } from '../../services/announcements';
 import type { Announcement } from '../../types/announcement';
+import { useAnnouncementContext } from '@/context/AnnouncementContext';
 import AnnouncementCard from './announcement-card';
 import SectionHeading from './section-heading';
 
 export default function AnnouncementPanel() {
+  const { submittedCount } = useAnnouncementContext();
   const [announcements, setAnnouncements] = useState<Announcement[]>(initialAnnouncements);
   const [statusMessage, setStatusMessage] = useState('Checking updates...');
 
@@ -57,10 +59,16 @@ export default function AnnouncementPanel() {
             <Text style={styles.title}>Campus Connect</Text>
             <Text style={styles.subtitle}>One campus. Connected students.</Text>
             <Text style={styles.counter}>Unread announcements: {unreadCount}</Text>
+            <Text style={styles.counter}>Submitted announcements: {submittedCount}</Text>
             <Text style={styles.status}>{statusMessage}</Text>
             <Link href="/profile" asChild>
               <Pressable style={styles.profileButton}>
                 <Text style={styles.profileButtonText}>Open Student Profile</Text>
+              </Pressable>
+            </Link>
+            <Link href="/announcements/submit" asChild>
+              <Pressable style={styles.profileButton}>
+                <Text style={styles.profileButtonText}>Submit an announcement</Text>
               </Pressable>
             </Link>
             <SectionHeading
