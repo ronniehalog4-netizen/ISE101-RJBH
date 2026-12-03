@@ -71,6 +71,11 @@ export default function AnnouncementPanel() {
                 <Text style={styles.profileButtonText}>Submit an announcement</Text>
               </Pressable>
             </Link>
+            <Link href="/announcements/remote" asChild>
+              <Pressable style={styles.profileButton}>
+                <Text style={styles.profileButtonText}>View remote announcements</Text>
+              </Pressable>
+            </Link>
             <SectionHeading
               title="Campus Announcements"
               subtitle="Stay up to date with the latest campus news and reminders."
