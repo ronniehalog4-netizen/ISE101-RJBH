@@ -1,18 +1,11 @@
 import { useEffect, useState } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
-import { router } from 'expo-router';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Link, router } from 'expo-router';
 
+import { announcements as initialAnnouncements } from '../../services/announcements';
 import type { Announcement } from '../../types/announcement';
 import AnnouncementCard from './announcement-card';
 import SectionHeading from './section-heading';
-
-const initialAnnouncements: Announcement[] = [
-  { id: 'a1', title: 'Enrollment reminders', category: 'Academic', read: false },
-  { id: 'a2', title: 'Campus orientation', category: 'Events', read: true },
-  { id: 'a3', title: 'Library schedule', category: 'Notice', read: false },
-  { id: 'a4', title: 'Career fair registration', category: 'Events', read: false },
-  { id: 'a5', title: 'Wellness center hours', category: 'Notice', read: true },
-];
 
 export default function AnnouncementPanel() {
   const [announcements, setAnnouncements] = useState<Announcement[]>(initialAnnouncements);
@@ -65,6 +58,11 @@ export default function AnnouncementPanel() {
             <Text style={styles.subtitle}>One campus. Connected students.</Text>
             <Text style={styles.counter}>Unread announcements: {unreadCount}</Text>
             <Text style={styles.status}>{statusMessage}</Text>
+            <Link href="/profile" asChild>
+              <Pressable style={styles.profileButton}>
+                <Text style={styles.profileButtonText}>Open Student Profile</Text>
+              </Pressable>
+            </Link>
             <SectionHeading
               title="Campus Announcements"
               subtitle="Stay up to date with the latest campus news and reminders."
@@ -110,5 +108,19 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#2563EB',
     marginBottom: 20,
+  },
+  profileButton: {
+    alignItems: 'center',
+    backgroundColor: '#174A7E',
+    borderRadius: 10,
+    justifyContent: 'center',
+    minHeight: 46,
+    paddingHorizontal: 16,
+    marginBottom: 24,
+  },
+  profileButtonText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '600',
   },
 });

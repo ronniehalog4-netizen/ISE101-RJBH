@@ -1,20 +1,19 @@
-import { Link, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import type { Announcement } from '../../../types/announcement';
-
-const announcements: Announcement[] = [
-  { id: 'a1', title: 'Enrollment reminders', category: 'Academic', read: false },
-  { id: 'a2', title: 'Campus orientation', category: 'Events', read: true },
-  { id: 'a3', title: 'Library schedule', category: 'Notice', read: false },
-  { id: 'a4', title: 'Career fair registration', category: 'Events', read: false },
-  { id: 'a5', title: 'Wellness center hours', category: 'Notice', read: true },
-];
+import { announcements } from '../../../services/announcements';
 
 export default function AnnouncementDetailScreen() {
   const { id } = useLocalSearchParams<{ id?: string | string[] }>();
   const announcementId = Array.isArray(id) ? id[0] : id;
   const announcement = announcements.find(item => item.id === announcementId);
+  const handleBack = () => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace('/');
+    }
+  };
 
   if (!announcementId || !announcement) {
     return (
@@ -23,11 +22,9 @@ export default function AnnouncementDetailScreen() {
         <Text style={styles.message}>
           We could not find the announcement you requested. Please choose a valid campus update.
         </Text>
-        <Link href="/" asChild>
-          <Pressable style={styles.button}>
-            <Text style={styles.buttonText}>Back to home</Text>
-          </Pressable>
-        </Link>
+        <Pressable style={styles.button} onPress={handleBack}>
+          <Text style={styles.buttonText}>Go Back</Text>
+        </Pressable>
       </View>
     );
   }
@@ -41,17 +38,12 @@ export default function AnnouncementDetailScreen() {
 
       <View style={styles.detailCard}>
         <Text style={styles.detailLabel}>Details</Text>
-        <Text style={styles.detailText}>
-          This announcement is available for the selected item. Use this page to review the note
-          and return to the main list when finished.
-        </Text>
+        <Text style={styles.detailText}>{announcement.details}</Text>
       </View>
 
-      <Link href="/" asChild>
-        <Pressable style={styles.button}>
-          <Text style={styles.buttonText}>Back to announcements</Text>
-        </Pressable>
-      </Link>
+      <Pressable style={styles.button} onPress={handleBack}>
+        <Text style={styles.buttonText}>Back to announcements</Text>
+      </Pressable>
     </View>
   );
 }
